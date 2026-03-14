@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-darkBg: #0b0f19;
+  --color-neonRed: #ff003c;
+  --color-neonBlue: #00f0ff;
+  --color-neonGreen: #00ff66;
+  --color-neonPurple: #b026ff;
+  
+  --font-cyber: "Orbitron", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-body: "Inter", sans-serif;
+
+  --animate-glitch: glitch 1s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes glitch {
+    2%, 64% { transform: translate(2px,0) skew(0deg); }
+    4%, 60% { transform: translate(-2px,0) skew(0deg); }
+    62% { transform: translate(0,0) skew(5deg); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+body {
+  background-color: var(--color-darkBg);
+  color: white;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-neonBlue);
+  color: var(--color-darkBg);
+}
+
+@layer utilities {
+  .text-glow-blue {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 20px rgba(0, 240, 255, 0.4);
+  }
+  .text-glow-red {
+    text-shadow: 0 0 10px rgba(255, 0, 60, 0.8), 0 0 20px rgba(255, 0, 60, 0.4);
+  }
+  .text-glow-green {
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.8), 0 0 20px rgba(0, 255, 102, 0.4);
+  }
+  .glass-panel {
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+  }
+  
+  /* Glitch effect for images/text */
+  .glitch-hover {
+    position: relative;
+    overflow: hidden;
+  }
+  .glitch-hover::before, .glitch-hover::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .glitch-hover:hover::before {
+    left: 2px;
+    text-shadow: -1px 0 red;
+    animation: glitch 2s linear infinite alternate-reverse;
+    opacity: 1;
+  }
+  .glitch-hover:hover::after {
+    left: -2px;
+    text-shadow: -1px 0 blue;
+    animation: glitch 1.5s linear infinite alternate-reverse;
+    opacity: 1;
+  }
+}
